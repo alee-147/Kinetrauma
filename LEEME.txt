@@ -1,0 +1,20 @@
+TRAUMAKINE: cómo subirla a GitHub Pages
+
+IMPORTANTE: usa un repositorio NUEVO. No la subas al de NeuroKine: muchos archivos tienen el mismo nombre y la reemplazarían.
+
+1. En GitHub: New repository, nombre "TraumaKine", Public, Create.
+2. Sube a la raíz todos los archivos sueltos del zip, incluidos los íconos.
+3. Carpeta casa: Add file > Create new file, escribe casa/x.txt y guarda. Entra a casa y sube los 2 archivos de casa/ (index.html y sw.js).
+4. Carpeta lib: igual, con lib/x.txt. Sube los 3 archivos de lib/.
+   El index.html de casa nunca va en la raíz.
+5. Settings > Pages > Deploy from a branch > main, / (root) > Save. Espera unos minutos.
+6. Abre https://TU-USUARIO.github.io/TraumaKine/
+7. En la app, Ajustes > Dirección pública: pega esa misma dirección. Los QR la usan.
+8. Prueba un QR con tu teléfono antes de entregarlo.
+
+Los datos quedan solo en el navegador de cada equipo: respalda desde Ajustes.
+Nunca subas respaldos ni datos de pacientes a GitHub: el repositorio es público.
+No cambies el nombre del repositorio ni borres casa/: los QR entregados dejarían de abrir.
+
+Apoyo a la decisión clínica: verifica dosis, banderas rojas y contraindicaciones.
+Librerías (licencia MIT): jsPDF 4.2.1, qrcode-generator 2.0.4, tiny-inflate 1.0.3.

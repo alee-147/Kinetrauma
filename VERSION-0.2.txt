@@ -1,0 +1,2 @@
+TraumaKine v0.2 (23 dic 2026)
+Primera versión para GitHub. Subir TODOS los archivos, incluidos los íconos, casa/ y lib/.
