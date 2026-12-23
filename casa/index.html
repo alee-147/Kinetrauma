@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c5c">
+<meta name="robots" content="noindex">
+<title>Mis ejercicios</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis ejercicios">
+<style>
+:root{--ac:#0f4c5c;--te:#c2410c;--bg:#f1f6f7;--sf:#fff;--bd:#d5e4e8;--tx:#151a28;--mu:#5b6478;--wn:#fff4d6;--fs:18px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body.big{--fs:21px}
+header{background:linear-gradient(135deg,#0a3641,#1b7286);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+header .row{display:flex;gap:12px;align-items:center}header img{width:52px;height:52px;border-radius:12px;background:#fff}
+header h1{font-size:1.35em;margin:0;line-height:1.2}header .sub{opacity:.9;font-size:.85em}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.ct{font-weight:700;color:var(--ac);margin:0 0 6px}
+.today{display:flex;align-items:center;gap:12px}.ring{width:64px;height:64px;flex:none}
+.week{display:flex;gap:6px;margin-top:10px}.week div{flex:1;text-align:center;font-size:.72em;color:var(--mu)}.week span{display:block;width:26px;height:26px;margin:2px auto 0;border-radius:50%;border:2px solid var(--bd)}.week span.on{background:var(--te);border-color:var(--te)}.week span.td{border-color:var(--ac)}
+.ex .pic{width:100%;max-width:220px;aspect-ratio:1;margin:4px auto 8px;display:block;background:#eaf4f6;border-radius:16px;padding:10px}
+.ex h2{font-size:1.15em;margin:0 0 6px}.ex ol{margin:6px 0;padding-left:1.3em}.ex li{margin:3px 0}
+.k{font-weight:700;color:var(--te)}
+.warn{background:var(--wn);border:1px solid #e9d28a;border-radius:12px;padding:10px 12px;color:#5c4300;margin:8px 0}
+.note{background:#eef6f5;border-radius:12px;padding:8px 12px;margin:8px 0}
+details{margin:6px 0}summary{cursor:pointer;color:var(--ac);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--ac);background:#fff;color:var(--ac);border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:52px}
+.btn.pr{background:var(--ac);color:#fff}.btn.ok{background:var(--te);border-color:var(--te);color:#fff}.btn.full{width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.danger{background:#fde8e6;border:1px solid #f3c1bb;color:#7a1a12}
+.ov{position:fixed;inset:0;background:rgba(14,20,36,.55);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+.md{background:#fff;border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+.tm{font-size:4.5em;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.chip{border:2px solid var(--bd);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9em;cursor:pointer}.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.sem{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.sem span{flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px}
+.rb{border-radius:12px;padding:8px 12px;margin:10px 0}.okb{background:#e8f6ee;border:1px solid #aad7b9;color:#14502f}ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
+.esc{border-top:1px solid var(--bd);padding:10px 0}.esc:first-of-type{border-top:0}.escn{display:flex;gap:3px;margin:8px 0}.escn.wrapn{flex-wrap:wrap}.escn.wrapn button{flex:0 0 calc(20% - 3px)}
+.escn button{flex:1;min-height:44px;border:0;border-radius:8px;background:var(--c);color:#fff;font:inherit;font-weight:800;opacity:.55;cursor:pointer;padding:0}.escn button.on{opacity:1;outline:3px solid var(--tx);outline-offset:1px}.escn button.zn{opacity:.9;box-shadow:inset 0 0 0 3px #c2410c}.zlab{display:inline-block;background:#fdf1e8;color:#0f5f58;border:2px solid #c2410c;border-radius:10px;padding:4px 10px;font-weight:700;margin-top:6px}
+table.reg{width:100%;border-collapse:collapse;font-size:.85em}table.reg th,table.reg td{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:center}table.reg th{color:var(--ac)}
+.mut{color:var(--mu)}.small{font-size:.85em}.center{text-align:center}
+.pict .pb{fill:none;stroke:#0f4c5c;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.pict .ph{fill:#0f4c5c}.pict .pp{fill:none;stroke:#7d929a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.pict .pa{fill:none;stroke:#c2410c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.pict .pq{fill:#e1eef1;stroke:#7d929a;stroke-width:2}.pict .pc{fill:#f59c3a;stroke:none}.pict .pd{fill:none;stroke:#c2410c;stroke-width:2;stroke-dasharray:4 3}.pict .pm{fill:#cfe3ff;stroke:#7d929a;stroke-width:1.5}.pict .pt{font-size:9px;text-anchor:middle;fill:#0f4c5c;font-weight:700}.pict .pn{font-size:18px;fill:#c2410c}.pict .pf{fill:#0f4c5c}
+.pic svg{width:100%;height:100%;display:block}
+@media print{header{background:none;color:#000}.noprint,.btn,.today,.week{display:none!important}.card{break-inside:avoid;border-color:#ccc}body{background:#fff}}
+.edug{display:grid;grid-template-columns:1fr 1fr;gap:10px}.edug figure{margin:0}.edug svg{width:100%;height:auto;display:block}.edug figcaption{font-weight:700;font-size:1.02em;line-height:1.3;margin-top:4px}
+h2.sec{font-size:18px;margin:18px 4px 8px}
+</style>
+</head>
+<body>
+<header><div class="row"><img src="../icon-192.png" alt=""><div><h1>Mis ejercicios</h1><div class="sub" id="sub">Programa para la casa</div></div></div></header>
+<main id="m"><div class="card">Cargando…</div></main>
+<script src="../data-pict.js"></script>
+<script src="../data-casa.js"></script>
+<script src="../data-com.js"></script>
+<script src="../data-ejtk.js"></script>
+<script src="../data-edu.js"></script>
+<script src="../lib/inflate.js"></script>
+<script src="../plan-core.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+const dkey = d => { d = d || new Date(); const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+let PL = null, LOG = LS.get('tkc_log', {}), LSC = LS.get('tkc_esc', {});
+if (LS.get('tkc_big', false)) document.body.classList.add('big');
+function setManifest() {
+  const base = location.href.replace(/#.*$/, '');
+  const man = { name: 'Mis ejercicios', short_name: 'Ejercicios', start_url: location.href, scope: base, display: 'standalone', background_color: '#f1f6f7', theme_color: '#0f4c5c',
+    icons: [{ src: new URL('../icon-192.png', base).href, sizes: '192x192', type: 'image/png' }, { src: new URL('../icon-512.png', base).href, sizes: '512x512', type: 'image/png' }] };
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(man)); document.head.append(l);
+}
+async function load() {
+  const hs = location.hash.slice(1);
+  if (hs) { try { PL = await NKP.decode(hs); LS.set('tkc_plan', { h: hs, pl: PL }); } catch (e) { const s = LS.get('tkc_plan', null); PL = s ? s.pl : null; if (!PL) { $('#m').innerHTML = '<div class="card danger">No se pudo leer este código. Pida a su kinesiólogo(a) la hoja impresa o un nuevo QR.</div>'; return; } } }
+  else { const s = LS.get('tkc_plan', null); if (s) { PL = s.pl; history.replaceState(null, '', '#' + s.h); } }
+  if (!PL) { $('#m').innerHTML = '<div class="card">Aquí verá sus ejercicios cuando escanee el código QR que le entregue su kinesiólogo(a).</div>'; return; }
+  setManifest(); draw();
+}
+function doneToday() { return LOG[dkey()] || []; }
+function toggle(id) { const k = dkey(); const a = LOG[k] || []; const i = a.indexOf(id); i >= 0 ? a.splice(i, 1) : a.push(id); LOG[k] = a; LS.set('tkc_log', LOG); draw(true); }
+function ring(p) { const r = 26, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#d5e4e8" stroke-width="7"/>${p > 0 ? `<circle cx="32" cy="32" r="${r}" fill="none" stroke="#c2410c" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 32 32)"/>` : ''}</svg>`; }
+function draw(keep) {
+  const y = window.scrollY; const xs = PL.x.filter(e => CASA[e.id]); const dt = doneToday().filter(id => xs.some(e => e.id === id));
+  $('#sub').textContent = [PL.n, PL.f ? NKP.fmtF(PL.f) : ''].filter(Boolean).join(' · ') || 'Programa para la casa';
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dkey(d); return `<div>${'DLMMJVS'[d.getDay()]}<span class="${(LOG[k] || []).length ? 'on' : ''} ${i === 6 ? 'td' : ''}"></span></div>`; }).join('');
+  let h = `<div class="card today">${ring(xs.length ? dt.length / xs.length : 0)}<div><b>Hoy: ${dt.length} de ${xs.length}</b><div class="small mut">${dt.length === xs.length && xs.length ? '¡Muy bien! Completó los ejercicios de hoy.' : 'Marque cada ejercicio cuando lo termine.'}</div></div></div>
+  <div class="card"><div class="ct">Últimos 7 días</div><div class="week">${days}</div></div>`;
+  const ind = [PL.fr ? `<div><span class="k">Cuándo:</span> ${esc(PL.fr)}</div>` : '', PL.du ? `<div><span class="k">Por cuánto tiempo:</span> ${esc(PL.du.replace(/^Por /, ''))}</div>` : '', PL.in ? `<div><span class="k">Intensidad:</span> ${esc(PL.in)}</div>` : '', PL.no ? `<div class="note">${esc(PL.no)}</div>` : '', PL.c ? `<div><span class="k">Próximo control:</span> ${NKP.fmtF(PL.c)}</div>` : '', (PL.pr || PL.ce) ? `<div class="small mut">${esc([PL.pr, PL.ce].filter(Boolean).join(' · '))}</div>` : ''].join('');
+  if (ind) h += `<div class="card"><div class="ct">Indicaciones</div>${ind}</div>`;
+  if (PL.ds && typeof CASA_DESC !== 'undefined') h += `<div class="card"><div class="ct">${esc(CASA_DESC.t)}</div><table class="reg"><tr>${CASA_DESC.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${CASA_DESC.rows.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table><p class="small mut">${esc(CASA_DESC.n)}</p></div>`;
+  const RS = PL.rs && typeof CASA_RESP !== 'undefined';
+  if (RS) h += `<div class="card"><div class="ct">${esc(CASA_RESP.t)}</div><div class="okb rb"><ul>${CASA_RESP.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+  xs.forEach((e, i) => { const c = CASA[e.id], on = dt.includes(e.id);
+    h += `<div class="card ex"><span class="pic">${pictSVG(e.id)}</span><h2>${i + 1}. ${esc(c.n)}</h2>
+      <div><span class="k">Cuánto:</span> ${esc(e.d || c.d)}</div>${c.mat ? `<div><span class="k">Material:</span> ${esc(c.mat)}</div>` : ''}
+      <ol>${c.p.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${RS && CASA_RESP_X.has(e.id) ? `<div class="okb rb"><b>Respire:</b> ${esc(CASA_RESP.c)}</div>` : ''}${c.s ? `<div class="warn"><b>Cuidado:</b> ${esc(c.s)}</div>` : ''}${e.o ? `<div class="note"><b>Nota:</b> ${esc(e.o)}</div>` : ''}
+      ${PL.vr && (c.f || c.m) ? `<details><summary>Si es muy difícil o muy fácil</summary>${c.f ? `<p><b>Más fácil:</b> ${esc(c.f)}</p>` : ''}${c.m ? `<p><b>Más difícil:</b> ${esc(c.m)}</p>` : ''}</details>` : ''}
+      <div class="row2"><button class="btn ${on ? 'ok' : 'pr'}" data-t="${e.id}">${on ? '✓ Hecho hoy' : 'Marcar hecho'}</button><button class="btn" data-tm="1">⏱ Tiempo</button></div></div>`; });
+  const ul = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  const SC = { v: '#2f9e62', a: '#eba928', r: '#d64834' };
+  const semRows = rows => rows.map(([c, t, d]) => `<div class="sem"><span style="background:${SC[c]}"></span><div><b>${esc(t)}</b><br>${esc(d)}</div></div>`).join('');
+  if (PL.sg !== false && typeof CASA_NO !== 'undefined') h += `<div class="card"><div class="ct">Su seguridad</div><b>Antes de empezar</b>${ul(CASA_ANTES)}<div class="danger rb"><b>No haga los ejercicios ese día si:</b>${ul(CASA_NO)}</div><div class="okb rb"><b>Es normal y puede seguir si siente:</b>${ul(CASA_OK)}</div><b>Semáforo para guiarse</b>${semRows(CASA_SEM)}</div>`;
+  h += `<div class="card warn"><b>Cuándo detenerse</b><br>${esc(CASA_ALTO)}</div>`;
+  (PL.cm || []).filter(k => typeof CASA_COM !== 'undefined' && CASA_COM[k]).forEach(k => { const C = CASA_COM[k], I = comItems(PL, k); h += `<div class="card"><div class="ct">Si tiene ${esc(C.s)}</div>${I.t.length ? '<b>Cuide:</b>' + ul(I.t) : ''}${I.r.length ? `<div class="danger rb"><b>Deténgase o consulte si:</b>${ul(I.r)}</div>` : ''}</div>`; });
+  const es = (PL.es || []).filter(k => ESC[k]); const td = dkey(); const hoy = LSC[td] || {};
+  const nums = es.filter(k => ESC[k].min != null);
+  if (nums.length) { h += `<div class="card"><div class="ct">Cómo me siento hoy</div><p class="small mut">Toque un número. Se guarda solo en este teléfono.</p>`;
+    nums.forEach(k => { const E = ESC[k]; const nn = E.max - E.min + 1;
+      h += `<div class="esc"><b>${esc(E.n)}</b><div class="small mut">${esc(E.uso)}</div><div class="escn ${nn > 11 ? 'wrapn' : ''}">${Array.from({ length: nn }, (_, i) => { const v = E.min + i, c = escCol(v, E.min, E.max); const zn = PL.ez && PL.ez[k]; return `<button data-e="${k}" data-v="${v}" class="${hoy[k] === v ? 'on' : ''} ${zn && v >= zn[0] && v <= zn[1] ? 'zn' : ''}" style="--c:rgb(${c.join(',')})">${v}</button>`; }).join('')}</div>
+        <div class="small">${E.z.map(z => `${z[0] === z[1] ? z[0] : z[0] + '–' + z[1]}: ${esc(z[2])}`).join(' · ')}</div>${PL.ez && PL.ez[k] ? `<div class="zlab">Su zona de trabajo: ${PL.ez[k][0] === PL.ez[k][1] ? PL.ez[k][0] : PL.ez[k][0] + ' a ' + PL.ez[k][1]} (${esc(NKP.zoneTxt(E, PL.ez[k]))})</div>` : E.meta ? `<div class="small k">${esc(E.meta)}</div>` : ''}</div>`; });
+    h += `</div>`; }
+  if (es.includes('h')) h += `<div class="card"><div class="ct">${esc(ESC.h.n)}</div><p class="small mut">${esc(ESC.h.uso)}</p>${semRows(ESC.h.z)}</div>`;
+  if (es.includes('r') || nums.length) { const ds = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return dkey(d); }).filter(k => (LOG[k] || []).length || LSC[k]);
+    if (ds.length) h += `<div class="card"><div class="ct">Mi registro</div><table class="reg"><tr><th>Día</th><th>Ejercicios</th>${nums.map(k => `<th>${esc(ESC[k].k)}</th>`).join('')}</tr>${ds.map(k => `<tr><td>${NKP.fmtF(k).replace(/\/\d{4}$/, '')}</td><td>${(LOG[k] || []).filter(id => xs.some(e => e.id === id)).length}/${xs.length}</td>${nums.map(e => `<td>${LSC[k] && LSC[k][e] != null ? LSC[k][e] : '–'}</td>`).join('')}</tr>`).join('')}</table><p class="small mut">Muestre este registro en su próximo control.</p></div>`;
+    else if (es.includes('r')) h += `<div class="card"><div class="ct">Mi registro</div><p class="small mut">Aquí aparecerán los días en que marque ejercicios o anote cómo se siente. Muéstrelo en su próximo control.</p></div>`; }
+  if (PL.av && typeof CASA_AV !== 'undefined') h += `<div class="card"><div class="ct">Cómo avanzar por su cuenta</div><div class="okb rb"><b>Cuándo avanzar</b>${ul(CASA_AV.cu)}</div><b>Cómo avanzar</b>${ul(CASA_AV.co)}<div class="danger rb"><b>Cuándo volver atrás</b>${ul(CASA_AV.re)}</div></div>`;
+  (PL.ed || []).filter(k => typeof EDU !== 'undefined' && EDU[k]).forEach(k => { const S = EDU[k]; h += `<h2 class="sec">${esc(S.n)}</h2><div class="card"><div class="edug">${S.pnl.map(p => `<figure>${eduSVG(p.s)}<figcaption>${esc(p.c)}</figcaption></figure>`).join('')}</div>${S.r && S.r.length ? `<div class="danger rb">${ul(S.r)}</div>` : ''}</div>`; });
+  const KC = (PL.k || []).filter(k => typeof CASA_CUI !== 'undefined' && CASA_CUI[k]);
+  if (KC.length) { h += `<h2 class="sec">Para su cuidador o familiar</h2>`; KC.forEach(k => { const C = CASA_CUI[k]; h += `<div class="card"><div class="ct">${esc(C.n)}</div>${C.t.length ? ul(C.t) : ''}${C.r && C.r.length ? `<div class="danger rb">${C.t.length ? '<b>Atención:</b>' : ''}${ul(C.r)}</div>` : ''}</div>`; }); }
+  h += `<div class="card noprint"><div class="ct">Guardar y ver mejor</div>
+    <button class="btn full" id="bPdf">📄 Guardar mis ejercicios en PDF</button>
+    <div class="row2"><button class="btn" id="bBig">${document.body.classList.contains('big') ? 'Letra normal' : 'Letra grande'}</button><button class="btn" id="bHome">Dejar en mi pantalla</button></div>
+    <p class="small mut">Esta página guarda sus ejercicios y su registro solo en este teléfono. Después de abrirla una vez, funciona sin internet.</p></div>`;
+  $('#m').innerHTML = h;
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => toggle(b.dataset.t));
+  document.querySelectorAll('[data-tm]').forEach(b => b.onclick = timer);
+  document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { const k = dkey(), e = b.dataset.e, v = +b.dataset.v; LSC[k] = LSC[k] || {}; if (LSC[k][e] === v) delete LSC[k][e]; else LSC[k][e] = v; LS.set('tkc_esc', LSC); draw(true); });
+  $('#bBig').onclick = () => { document.body.classList.toggle('big'); LS.set('tkc_big', document.body.classList.contains('big')); draw(true); };
+  $('#bHome').onclick = howHome; $('#bPdf').onclick = savePdf;
+  if (keep) window.scrollTo(0, y);
+}
+function modal(html, onClose) { const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="md">${html}</div>`; const close = () => { ov.remove(); onClose && onClose(); }; ov.onclick = e => { if (e.target === ov) close(); }; document.body.append(ov); ov.close = close; return ov; }
+let AC = null; function beep(f, d) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f || 880; g.gain.value = .25; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + (d || .25)); } catch (e) { } if (navigator.vibrate) navigator.vibrate(200); }
+function timer() {
+  let sec = 30, left = 0, it = null;
+  const ov = modal(`<div class="ct center">Temporizador</div><div class="tm" id="tt">0:30</div><div class="chips" id="tc">${[[15, '15 s'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [600, '10 min']].map(([v, l]) => `<button class="chip ${v === 30 ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div><div class="row2"><button class="btn pr" id="ts">Iniciar</button><button class="btn" id="tx">Cerrar</button></div>`, () => clearInterval(it));
+  const f = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); const tt = ov.querySelector('#tt'), ts = ov.querySelector('#ts');
+  ov.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (it) return; sec = +b.dataset.v; tt.textContent = f(sec); ov.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); });
+  ts.onclick = () => { if (it) { clearInterval(it); it = null; ts.textContent = 'Iniciar'; tt.textContent = f(sec); return; } beep(660, .12); left = sec; ts.textContent = 'Detener'; it = setInterval(() => { left--; tt.textContent = f(Math.max(0, left)); if (left <= 3 && left > 0) beep(660, .08); if (left <= 0) { clearInterval(it); it = null; beep(990, .6); ts.textContent = 'Otra vez'; tt.textContent = '¡Listo!'; } }, 1000); };
+  ov.querySelector('#tx').onclick = () => ov.close();
+}
+function howHome() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  modal(`<div class="ct">Dejar los ejercicios en su pantalla de inicio</div>${ios ? '<ol><li>Abra esta página en <b>Safari</b>.</li><li>Toque el botón <b>Compartir</b> (cuadrado con flecha).</li><li>Elija <b>Agregar a inicio</b>.</li></ol>' : '<ol><li>Toque el menú <b>⋮</b> del navegador (arriba a la derecha).</li><li>Elija <b>Agregar a la pantalla principal</b> o <b>Instalar</b>.</li></ol>'}<p class="small mut">Aparecerá un ícono "Mis ejercicios" que abre esta misma página, también sin internet.</p><button class="btn pr full" onclick="this.closest('.ov').close()">Entendido</button>`);
+}
+async function savePdf() {
+  const b = $('#bPdf'); const t = b.textContent; b.textContent = 'Preparando…'; b.disabled = true;
+  try { const logo = await NKP.imgPng('../icon-192.png'); const blob = await NKP.planPdf(PL, { logo, base: '../' }); const D = NKP.deliver(blob, 'mis-ejercicios.pdf');
+    const ov = modal(`<div class="ct">PDF listo</div>${D.canShare ? '<button class="btn pr full" id="pS">Compartir o guardar</button><div style="height:8px"></div>' : ''}<button class="btn full ${D.canShare ? '' : 'pr'}" id="pD">Descargar</button><div style="height:8px"></div><button class="btn full" id="pO">Abrir</button>`);
+    if (D.canShare) ov.querySelector('#pS').onclick = D.share; ov.querySelector('#pD').onclick = D.dl; ov.querySelector('#pO').onclick = D.open;
+  } catch (e) { modal(`<p>No se pudo crear el PDF en este teléfono. Puede usar <b>Imprimir</b> del navegador o la hoja impresa.</p><button class="btn full" onclick="window.print()">Imprimir</button>`); }
+  b.textContent = t; b.disabled = false;
+}
+window.addEventListener('hashchange', () => { if (location.hash.length > 2) load(); });
+load();
+
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });</script>
+</body>
+</html>
